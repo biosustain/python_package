@@ -38,6 +38,12 @@ extensions = [
     "sphinx_copybutton",  # add copy button to code blocks
 ]
 
+# typehints location:
+# https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html#confval-autodoc_typehints
+# signature, description, both, none
+# autodoc_typehints = "signature"
+
+
 #  https://myst-nb.readthedocs.io/en/latest/computation/execute.html
 nb_execution_mode = "auto"
 
