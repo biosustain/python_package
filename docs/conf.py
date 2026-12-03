@@ -30,7 +30,6 @@ release = PACKAGE_VERSION
 # ones.
 extensions = [
     "sphinx.ext.autodoc",  # Core extension for generating documentation from docstrings
-    "sphinx.ext.autodoc.typehints",  # Automatically document type hints in function signatures
     "sphinx.ext.viewcode",  # Include links to the source code in the documentation
     "sphinx.ext.napoleon",  # Support for Google and NumPy style docstrings
     "sphinx.ext.intersphinx",  # allows linking to other projects' documentation in API
@@ -39,6 +38,12 @@ extensions = [
     "sphinx_copybutton",  # add copy button to code blocks
 ]
 
+# typehints location:
+# https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html#confval-autodoc_typehints
+# signature, description, both, none
+# autodoc_typehints = "signature"
+
+
 #  https://myst-nb.readthedocs.io/en/latest/computation/execute.html
 nb_execution_mode = "auto"
 
@@ -46,9 +51,9 @@ myst_enable_extensions = ["dollarmath", "amsmath"]
 
 # Plotly support through require javascript library
 # https://myst-nb.readthedocs.io/en/latest/render/interactive.html#plotly
-html_js_files = [
-    "https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"
-]
+# html_js_files = [
+#     "https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"
+# ]
 os.environ["PLOTLY_RENDERER"] = "notebook"  # compatibility with plotly6
 
 # https://myst-nb.readthedocs.io/en/latest/configuration.html
