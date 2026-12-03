@@ -104,9 +104,9 @@ sphinx-build -n -W --keep-going -b html ./ ./_build/
     ```python
     # thebe options
     thebe_config = {
-    "selector": "div.highlight",
-    "repository_url": "https://github.com/biosustain/python_package", # optional, will take from html_theme_options
-    "repository_branch": "main", # optional    
+        "selector": "div.highlight",
+        "repository_url": "https://github.com/biosustain/python_package",  # optional, will take from html_theme_options
+        "repository_branch": "main",  # optional
     }
     ``` 
 - by adding thebe to launch_buttons configuration, there will already be "▶️ Live Code" option from the launch button of the notebook-derived pages
