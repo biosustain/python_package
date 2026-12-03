@@ -404,9 +404,8 @@ dev = ["ruff", "pytest"]
 Instead of running these tools manually, typing
 
 ```bash
+ruff check --fix .   # includes import sorting (isort rules) via pyproject.toml extend-select
 ruff format .
-isort .
-ruff check .
 pytest tests
 ```
 

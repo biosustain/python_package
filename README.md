@@ -40,8 +40,8 @@ Then you want to run locally the commands which are check in the CI/CD pipeline
 # run unittests
 pytest tests
 # format code and sort imports
+ruff check --select I --fix .
 ruff format .
-isort .
 # lint code and check for obvious errors
 ruff check src
 ```

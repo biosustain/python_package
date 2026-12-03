@@ -9,8 +9,8 @@ pip install -e '.[dev]'
 ## Format code and sort imports
 
 ```bash
+ruff check --select I --fix .
 ruff format .
-isort .
 ```
 
 ## lint code
