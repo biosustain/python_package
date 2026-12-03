@@ -359,6 +359,41 @@ jupytext --sync docs/tutorial/*.ipynb
 The [`docs/tutorial/.jupytext`](docs/tutorial/.jupytext) configuration sets the default
 format to `py:percent` and automatically allows syncing of new notebooks.
 
+### Interactive documentation (Binder and thebe)
+
+The tutorial notebooks can be run interactively from the built documentation, using
+[Binder](https://mybinder.org) to provide the compute environment. Two pieces are involved,
+both configured in [`conf.py`](docs/conf.py):
+
+- **Binder launch buttons**: set `repository_url` and `repository_branch` and the
+  `launch_buttons` in `html_theme_options`. The branch needs to exist on GitHub.
+- **thebe** ([`sphinx-thebe`](https://sphinx-thebe.readthedocs.io)): turns code cells into
+  runnable cells in the browser ("▶️ Live Code"). It is listed in the `docs` dependencies of
+  [`pyproject.toml`](pyproject.toml) and in `extensions`. Setting `thebe` to `True` in
+  `launch_buttons` adds the button, and `selector` in `thebe_config` decides which cells
+  become runnable.
+
+```python
+extensions = [
+    # ...
+    "sphinx_thebe",  # make code blocks executable in the browser using Thebe
+]
+
+thebe_config = {"selector": "div.highlight"}  # makes ALL code cells runnable
+
+html_theme_options = {
+    # ...
+    "launch_buttons": {
+        "binderhub_url": "https://mybinder.org",
+        "notebook_interface": "jupyterlab",
+        "thebe": True,
+    },
+}
+```
+
+Binder installs the package from the repository, so it has to be public and installable.
+See [`docs/README.md`](docs/README.md) for more details and options.
+
 ### Read The Docs
 
 To build the documentation on Read The Docs, you need to create a file called
