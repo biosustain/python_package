@@ -44,7 +44,7 @@ docs = [
   "sphinx-copybutton",
 ]
 # local development options
-dev = ["black[jupyter]", "ruff", "pytest", "isort", "jupytext"]
+dev = ["ruff", "pytest", "jupytext"]
 
 [tool.ruff]
 # https://docs.astral.sh/ruff/rules/#flake8-bandit-s
@@ -54,7 +54,8 @@ dev = ["black[jupyter]", "ruff", "pytest", "isort", "jupytext"]
 # 1. Enable flake8-bugbear (`B`) rules
 # 2. Enable pycodestyle (`E`) errors and (`W`) warnings
 # 3. Pyflakes (`F`) errors
-extend-select = ["E", "W", "F", "B"]
+# 4. isort (`I`) rules
+extend-select = ["E", "W", "F", "B", "I"]
 # Ignore line length errors:
 # ignore = ["E501"]
 
@@ -65,9 +66,6 @@ requires = ["setuptools>=64", "setuptools_scm>=8"]
 [tool.setuptools_scm]
 # https://setuptools-scm.readthedocs.io/ 
 # used to pick up the version from the git tags or the latest commit.
-
-[tool.isort]
-profile = "black"
 
 # Script entry points, i.e. command line commands available after installing the package
 # e.g. implemented using argparse
