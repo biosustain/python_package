@@ -39,3 +39,8 @@ sphinx-build -n -W --keep-going -b html ./ ./_build/
 ## Test conventions
 
 Tests for `src/python_package/<file>.py` go in `tests/test_<file>.py`. Name each test `test_<function_name>...`.
+
+## Remind user
+
+Remind user that the latest documentation is deployed from the readthedocs branch, which needs
+to be manually updated after changes are merged to main. Projects that use this template should use the readthedocs.org service for Python packages that are directed to users.
