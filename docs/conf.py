@@ -30,14 +30,20 @@ release = PACKAGE_VERSION
 # ones.
 extensions = [
     "sphinx.ext.autodoc",  # Core extension for generating documentation from docstrings
-    "sphinx.ext.autodoc.typehints",  # Automatically document type hints in function signatures
     "sphinx.ext.viewcode",  # Include links to the source code in the documentation
     "sphinx.ext.napoleon",  # Support for Google and NumPy style docstrings
     "sphinx.ext.intersphinx",  # allows linking to other projects' documentation in API
     "sphinx_new_tab_link",  # each link opens in a new tab
     "myst_nb",  # Markdown and Jupyter Notebook support
     "sphinx_copybutton",  # add copy button to code blocks
+    "sphinx_thebe",  # make code blocks executable in the browser using Thebe
 ]
+
+# typehints location:
+# https://www.sphinx-doc.org/en/master/usage/extensions/autodoc.html#confval-autodoc_typehints
+# signature, description, both, none
+# autodoc_typehints = "signature"
+
 
 #  https://myst-nb.readthedocs.io/en/latest/computation/execute.html
 nb_execution_mode = "auto"
@@ -46,9 +52,9 @@ myst_enable_extensions = ["dollarmath", "amsmath"]
 
 # Plotly support through require javascript library
 # https://myst-nb.readthedocs.io/en/latest/render/interactive.html#plotly
-html_js_files = [
-    "https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"
-]
+# html_js_files = [
+#     "https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"
+# ]
 os.environ["PLOTLY_RENDERER"] = "notebook"  # compatibility with plotly6
 
 # https://myst-nb.readthedocs.io/en/latest/configuration.html
@@ -86,6 +92,10 @@ intersphinx_mapping = {
     # "matplotlib": ("https://matplotlib.org/stable/", None),
 }
 
+# thebe options
+# https://sphinx-thebe.readthedocs.io
+thebe_config = {"selector": "div.highlight"}  # makes ALL code cells runnable
+
 # -- Options for HTML output -------------------------------------------------
 
 # The theme to use for HTML and HTML Help pages.  See the documentation for
@@ -97,8 +107,8 @@ html_theme = "sphinx_book_theme"
 # html_logo = "_static/logo-wide.svg"
 # html_favicon = "_static/logo-square.svg"
 html_theme_options = {
-    "github_url": "https://github.com/RasmussenLab/python_package",
-    "repository_url": "https://github.com/RasmussenLab/python_package",
+    "github_url": "https://github.com/biosustain/python_package",
+    "repository_url": "https://github.com/biosustain/python_package",
     "repository_branch": "main",
     "home_page_in_toc": True,
     "path_to_docs": "docs",
@@ -107,9 +117,10 @@ html_theme_options = {
     "use_repository_button": True,
     "use_download_button": True,
     "launch_buttons": {
-        "colab_url": "https://colab.research.google.com"
-        #     "binderhub_url": "https://mybinder.org",
-        #     "notebook_interface": "jupyterlab",
+        "colab_url": "https://colab.research.google.com",
+        "binderhub_url": "https://mybinder.org",
+        "notebook_interface": "jupyterlab",
+        "thebe": True,
     },
     "navigation_with_keys": False,
 }
