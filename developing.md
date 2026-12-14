@@ -5,7 +5,7 @@
 [packaging.python.org](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
 has an excellent tutorial on how to package a Python project. I read and used insights from
 that website to help create the template which is available on GitHub at
-[https://github.com/RasmussenLab/python_package](https://github.com/RasmussenLab/python_package)
+[https://github.com/biosustain/python_package](https://github.com/biosustain/python_package)
 and I want to give here an overview specifically to some details regarding this template.
 Some are overlapping with the
 [packaging.python.org](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
@@ -138,8 +138,8 @@ Please also update the project URL to your project:
 
 ```toml
 [project.urls]
-"Bug Tracker" = "https://github.com/RasmussenLab/python_package/issues"
-"Homepage" = "https://github.com/RasmussenLab/python_package"
+"Bug Tracker" = "https://github.com/biosustain/python_package/issues"
+"Homepage" = "https://github.com/biosustain/python_package"
 ```
 
 The template also sets a command line script entry point, which allows to run
@@ -251,8 +251,8 @@ PACKAGE_VERSION = metadata.version("python_package")
 
 # and again links to your project repository
 html_theme_options = {
-    "github_url": "https://github.com/RasmussenLab/python_package",
-    "repository_url": "https://github.com/RasmussenLab/python_package",
+    "github_url": "https://github.com/biosustain/python_package",
+    "repository_url": "https://github.com/biosustain/python_package",
     # more...
 }
 
