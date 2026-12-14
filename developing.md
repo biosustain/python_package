@@ -53,7 +53,7 @@ the subdirectories of the `src` directory. The (e.g. `src/python_package`).
 The [`setup.py`](./setup.py) file is an artefact for backward compatibility and should not
 be changed.  Everything that used to be in [`setup.py`](./setup.py) or
 [`setup.cfg`](./setup.cfg) is now largely in [`pyproject.toml`](./pyproject.toml).
-The notable exception would be the desired maximum line length in `setup.cfg` for
+The notable exception would be the desired maximum line length in [`setup.cfg`](./setup.cfg) for
 the tool [`flake8`](https://flake8.pycqa.org/), which does not yet supported
 [`pyproject.toml`](./pyproject.toml) configuration. As we use `ruff` as linter,
 we left it empty, but in case you want to use `flake8`, you can add:
@@ -72,7 +72,7 @@ aggressive = 2
 
 You have to change entries under the `[project]` section to match your project name,
 description, author, license, etc. Make sure to pick a license that works for you, e.g.
-using [choosealicense.com](https://choosealicense.com/). Also update the `LICENSE` file
+using [choosealicense.com](https://choosealicense.com/). Also update the [`LICENSE`](./LICENSE) file
 accordingly.
 
 The `dependencies` key can
@@ -121,7 +121,7 @@ This is done to avoid having to manually update the version and integrate with a
 versioning through releases on GitHub. It also
 ensures that each commit has a unique version number, which is useful for attributing
 errors to specific non-released versions. The dynamic version is picked up in the
-`__version__` variable in the `__init__.py` file of the package, which is located in the
+`__version__` variable in the [`__init__.py`](./src/python_package/__init__.py) file of the package, which is located in the
 `src/python_package` directory.
 
 ```toml
@@ -219,7 +219,7 @@ extensions = [
 ```
 
 These are added as dependencies through the
-`pyproject.toml` file under the `[project.optional-dependencies]` section:
+[`pyproject.toml`](./pyproject.toml) file under the `[project.optional-dependencies]` section:
 
 ```toml
 [project.optional-dependencies]
@@ -280,7 +280,7 @@ We build the documentation based on the template
 html_theme = "sphinx_book_theme"
 ```
 
-> If you use a different theme, some of the settings in `conf.py` might not be applicable
+> If you use a different theme, some of the settings in [`conf.py`](./docs/conf.py) might not be applicable
 > and need to be changed. Explore other themes here:
 > [sphinx-themes.org](https://sphinx-themes.org/)
 
@@ -324,7 +324,7 @@ this will create a `reference` directory with the API documentation of the Pytho
  and a `_build` directory with an HTML version of the documentation. You can open the
 `_build/index.html` file in your browser to view the documentation built locally.
 
-The tutorial related configuration in `conf.py` is the following, specifying that
+The tutorial related configuration in [`conf.py`](./docs/conf.py) is the following, specifying that
 errors stop the build process ensuring that examples are tested:
 
 ```python
@@ -426,7 +426,7 @@ for instructions.
 ## Running tests
 
 The tests are located in the `tests` directory and can be run using `pytest`.
-Pytest is specified as a dependency in the `pyproject.toml` file under the
+Pytest is specified as a dependency in the [`pyproject.toml`](./pyproject.toml) file under the
 `[project.optional-dependencies]` section along with the formatter and
 linter `ruff`:
 
@@ -450,7 +450,7 @@ read the next section to see how this is automated using `GitHub Actions`.
 
 We run these checks also on GitHub using GitHub Actions. The configuration
 for the actions is located in the `.github/workflows` directory
-and is specified in the `cdci.yml` file. See the biosustain dsp tutorial on GitHub Actions
+and is specified in the [`cicd.yml`](./.github/workflows/cicd.yml) file. See the biosustain dsp tutorial on GitHub Actions
 for more details (or any other resource you find):
 [biosustain/dsp_actions_tutorial](https://github.com/biosustain/dsp_actions_tutorial)
 
