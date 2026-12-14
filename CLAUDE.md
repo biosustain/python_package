@@ -12,6 +12,9 @@ tooling and config as the product. `developing.md` explains the reasoning behind
 tooling choice. When you change tooling, update `developing.md` and `README.md` to match.
 `docs/developing.md` only `{include}`s the root file, so edit the root one.
 
+`AGENTS.md` is a symlink to this file, so edit `CLAUDE.md` only. Other agents read the
+same instructions through `AGENTS.md`.
+
 ## Commands
 
 ```bash
