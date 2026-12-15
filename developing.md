@@ -5,7 +5,7 @@
 [packaging.python.org](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
 has an excellent tutorial on how to package a Python project. I read and used insights from
 that website to help create the template which is available on GitHub at
-[https://github.com/RasmussenLab/python_package](https://github.com/RasmussenLab/python_package)
+[https://github.com/biosustain/python_package](https://github.com/biosustain/python_package)
 and I want to give here an overview specifically to some details regarding this template.
 Some are overlapping with the
 [packaging.python.org](https://packaging.python.org/en/latest/tutorials/packaging-projects/)
@@ -138,8 +138,8 @@ Please also update the project URL to your project:
 
 ```toml
 [project.urls]
-"Bug Tracker" = "https://github.com/RasmussenLab/python_package/issues"
-"Homepage" = "https://github.com/RasmussenLab/python_package"
+"Bug Tracker" = "https://github.com/biosustain/python_package/issues"
+"Homepage" = "https://github.com/biosustain/python_package"
 ```
 
 The template also sets a command line script entry point, which allows to run
@@ -251,8 +251,8 @@ PACKAGE_VERSION = metadata.version("python_package")
 
 # and again links to your project repository
 html_theme_options = {
-    "github_url": "https://github.com/RasmussenLab/python_package",
-    "repository_url": "https://github.com/RasmussenLab/python_package",
+    "github_url": "https://github.com/biosustain/python_package",
+    "repository_url": "https://github.com/biosustain/python_package",
     # more...
 }
 
@@ -597,6 +597,16 @@ test_sdist:
 
 </details>
 
+## Instructions for coding agents
+
+[`CLAUDE.md`](CLAUDE.md) gives coding agents (e.g. Claude Code) the context they cannot
+easily infer: the commands CI runs, how files such as the tutorial notebook, versioning
+and the API reference depend on each other, and the test conventions.
+[`AGENTS.md`](AGENTS.md) is a symlink to it, so that other agents which read `AGENTS.md`
+get the same instructions. Edit only `CLAUDE.md`. When you rename the package or change
+tooling, update it together with this file and the [`README.md`](README.md), and keep it
+short and specific to your project, as agents read it in every session.
+
 ## Full project structure
 
 ```bash
@@ -616,6 +626,8 @@ python_package
 ├── tests
 │   ├── __init__.py
 │   └── test_mockup.py # files and test_function need to start with test_ to be recognized by pytest
+├── AGENTS.md # symlink to CLAUDE.md, for agents reading AGENTS.md
+├── CLAUDE.md # instructions for coding agents (e.g. Claude Code)
 ├── LICENSE # License file specifying usage terms
 ├── MANIFEST.in # non-python files to include into the build package
 ├── pyproject.toml # python package metadata, dependencies and configurations (incl. build tools)
