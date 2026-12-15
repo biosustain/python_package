@@ -5,9 +5,10 @@ this repository.
 
 ## What this repo is
 
-A **template** Python package (RasmussenLab). `src/python_package/mockup.py` and
-`tests/test_mockup.py` are placeholder examples. Downstream users rename
-`python_package`, `RasmussenLab` and `First Last` throughout (see README). Treat the
+A **template** Python package (biosustain fork of RasmussenLab/python_package).
+`src/python_package/mockup.py` and `tests/test_mockup.py` are placeholder examples.
+Downstream users rename `python_package`, `biosustain` and `First Last` throughout (see
+README). Treat the
 tooling and config as the product. `developing.md` explains the reasoning behind each
 tooling choice. When you change tooling, update `developing.md` and `README.md` to match.
 `docs/developing.md` only `{include}`s the root file, so edit the root one.
